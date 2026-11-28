@@ -841,6 +841,12 @@
 .app-tile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
 .app-tile-badge { display: inline-flex; line-height: 0; border-radius: 8px; }
 .app-tile-badge img { height: 40px; width: auto; }
+/* Placeholder where the App Store badge will go once an app clears review. */
+.app-tile-soon {
+  display: inline-flex; align-items: center; height: 40px; padding: 0 14px;
+  border: 1px solid var(--hairline); border-radius: 8px;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.01em; color: var(--muted-2);
+}
 .app-tile-badge:focus-visible, .app-tile-site:focus-visible { outline: 2px solid var(--cool); outline-offset: 3px; }
 .app-tile-site { font-size: 15px; font-weight: 500; color: var(--cool); text-decoration: none; }
 .app-tile-site:hover { color: var(--action); }

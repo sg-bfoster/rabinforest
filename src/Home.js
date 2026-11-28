@@ -71,6 +71,23 @@ const APP_STORE_APPS = [
         site: 'https://www.buzzbuzzfootball.com',
         siteLabel: 'buzzbuzzfootball.com',
     },
+    {
+        // The tile's anchor: rabinforest.com/#zap-baseball lands on it.
+        // No `store` yet — the iPhone/iPad build is in review. When it is
+        // approved, add the store URL and the App Store badge replaces the
+        // "in review" note automatically (see the APP_STORE_APPS render).
+        id: 'zap-baseball',
+        name: 'Zap Baseball',
+        meta: 'Handheld baseball · new',
+        text: 'The handheld electronic baseball game of the late 1970s, simulated. Time your swing as the pitch runs down a line of red lights, pick your pitch on the wired remote, and play a full game against the computer. Plays offline.',
+        icon: '/apps/zap-baseball-icon.png',
+        // Three phone screens on the same 2400×1500 light canvas as the others.
+        shot: '/screenshots/zap-baseball-ios-tile.jpg',
+        shotAlt: 'Zap Baseball on iPhone: the handheld with its diamond of red lights mid-pitch, a home run, and the final box score',
+        soon: 'iPhone & iPad — in review',
+        site: 'https://www.zapbaseball.com',
+        siteLabel: 'zapbaseball.com',
+    },
 ];
 
 const QUESTION_POOL = [
@@ -92,6 +109,8 @@ const QUESTION_POOL = [
     'Tell me about Lost Corridors',
     "What's Buzz Buzz Football?",
     'Is Buzz Buzz Football on the App Store?',
+    "What's Zap Baseball?",
+    'Can I play Zap Baseball on my phone?',
     "What's Tellspinners?",
     // skills and hiring
     "What's his frontend stack?",
@@ -1011,7 +1030,7 @@ const Home = () => {
                 <section id="apps" className="app-band" aria-labelledby="app-band-title">
                     <h2 id="app-band-title">On the App Store</h2>
                     <p className="app-band-lede">
-                        Three of his own projects, also available as free apps for iPhone and iPad.
+                        Four of his own projects. Three are free on the App Store for iPhone and iPad; Zap Baseball is in review.
                     </p>
                     <div className="app-band-grid">
                         {APP_STORE_APPS.map((app) => (
@@ -1026,9 +1045,13 @@ const Home = () => {
                                 <p className="app-tile-text">{app.text}</p>
                                 <img className="app-tile-shot" src={app.shot} alt={app.shotAlt} loading="lazy" />
                                 <div className="app-tile-actions">
-                                    <a href={app.store} target="_blank" rel="noopener noreferrer" className="app-tile-badge">
-                                        <img src="/apps/app-store-badge.svg" alt={`Download ${app.name} on the App Store`} width="120" height="40" />
-                                    </a>
+                                    {app.store ? (
+                                        <a href={app.store} target="_blank" rel="noopener noreferrer" className="app-tile-badge">
+                                            <img src="/apps/app-store-badge.svg" alt={`Download ${app.name} on the App Store`} width="120" height="40" />
+                                        </a>
+                                    ) : (
+                                        <span className="app-tile-soon">{app.soon}</span>
+                                    )}
                                     <a href={app.site} target="_blank" rel="noopener noreferrer" className="app-tile-site">
                                         {app.siteLabel} <span aria-hidden="true">↗</span>
                                     </a>
