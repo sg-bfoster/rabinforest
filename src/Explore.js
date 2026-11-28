@@ -49,6 +49,7 @@ const GROUPS = [
       'callmata',
       'lost_corridors',
       'buzz_buzz_football',
+      'zap_baseball',
       'tellspinners',
       'experimental_cheese',
       'rabinai',

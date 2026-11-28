@@ -28,10 +28,14 @@ const SITE_CONFIG = {
     screenshotPath: '/screenshots/brianfoster-net-screenshot.png',
     url: 'http://www.brianfoster.net',
     patterns: [
-      /brianfoster\.net/gi,
+      // The (?<![\w@]) guard keeps the contact email (brian@brianfoster.net),
+      // which ends most answers, from matching this card. A real site mention
+      // ("visit brianfoster.net", "www.brianfoster.net") is preceded by a space
+      // or punctuation, so it still matches.
+      /(?<![\w@])brianfoster\.net/gi,
       /www\.brianfoster\.net/gi,
       /https?:\/\/.*brianfoster\.net/gi,
-      /brian\s*foster\.net/gi,
+      /(?<![\w@])brian\s*foster\.net/gi,
     ],
   },
   linkedin: {
@@ -551,6 +555,29 @@ const SITE_CONFIG = {
       /www\.buzzbuzzfootball\.com/gi,
       /https?:\/\/.*buzzbuzzfootball\.com/gi,
       /\bbuzz\s*buzz\s*football\b/gi,
+    ],
+  },
+  zap_baseball: {
+    key: 'zap_baseball',
+    displayName: 'Zap Baseball',
+    category: 'portfolio',
+    // The desktop game leads, then the handheld close-up and a finished game.
+    // No App Store doc yet — the iPhone/iPad build is in review, so this does
+    // not claim a store listing. Add it on approval.
+    screenshotPaths: [
+      '/screenshots/zap-baseball1.jpg',
+      '/screenshots/zap-baseball2.jpg',
+      '/screenshots/zap-baseball3.jpg',
+    ],
+    summary:
+      "The light-bulb electronic handheld baseball game of the late 1970s, simulated. At bat you time your swing as the pitch runs down a line of red lights to the plate; on defense you pick one of five pitches on the wired remote and mix them up so the computer can't sit on one. A full game against the computer with a line score and a record book of your bests. Free in the browser and installable as a PWA; an iPhone and iPad app is in App Store review. Brian designed and built all of it: TypeScript, Three.js, his own game logic, Vite, and Capacitor for the app build.",
+    screenshotPath: '/screenshots/zap-baseball1.jpg',
+    url: 'https://www.zapbaseball.com',
+    patterns: [
+      /zapbaseball\.com/gi,
+      /www\.zapbaseball\.com/gi,
+      /https?:\/\/.*zapbaseball\.com/gi,
+      /\bzap\s*baseball\b/gi,
     ],
   },
   stilltrue: {
