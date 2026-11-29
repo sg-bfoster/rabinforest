@@ -562,17 +562,22 @@ const SITE_CONFIG = {
     displayName: 'Zap Baseball',
     category: 'portfolio',
     // The desktop game leads, then the handheld close-up and a finished game.
-    // No App Store doc yet — the iPhone/iPad build is in review, so this does
-    // not claim a store listing. Add it on approval.
     screenshotPaths: [
       '/screenshots/zap-baseball1.jpg',
       '/screenshots/zap-baseball2.jpg',
       '/screenshots/zap-baseball3.jpg',
     ],
+    // Describes what is LIVE on the App Store (1.0), not what is planned.
     summary:
-      "The light-bulb electronic handheld baseball game of the late 1970s, simulated. At bat you time your swing as the pitch runs down a line of red lights to the plate; on defense you pick one of five pitches on the wired remote and mix them up so the computer can't sit on one. A full game against the computer with a line score and a record book of your bests. Free in the browser and installable as a PWA; an iPhone and iPad app is in App Store review. Brian designed and built all of it: TypeScript, Three.js, his own game logic, Vite, and Capacitor for the app build.",
+      "The light-bulb electronic handheld baseball game of the late 1970s, simulated. At bat you time your swing as the pitch runs down a line of red lights to the plate; on defense you pick one of five pitches on the wired remote and mix them up so the computer can't sit on one. A full game against the computer with a line score and a record book of your bests. Free in the browser and as an iPhone and iPad app; no ads, no accounts, plays offline. Brian designed and built all of it: TypeScript, Three.js, his own game logic, Vite, and Capacitor for the App Store build.",
     screenshotPath: '/screenshots/zap-baseball1.jpg',
     url: 'https://www.zapbaseball.com',
+    docs: [
+      {
+        label: 'iPhone and iPad app (App Store)',
+        url: 'https://apps.apple.com/us/app/zap-baseball/id6840120801',
+      },
+    ],
     patterns: [
       /zapbaseball\.com/gi,
       /www\.zapbaseball\.com/gi,

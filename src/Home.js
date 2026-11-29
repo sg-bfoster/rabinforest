@@ -73,18 +73,15 @@ const APP_STORE_APPS = [
     },
     {
         // The tile's anchor: rabinforest.com/#zap-baseball lands on it.
-        // No `store` yet — the iPhone/iPad build is in review. When it is
-        // approved, add the store URL and the App Store badge replaces the
-        // "in review" note automatically (see the APP_STORE_APPS render).
         id: 'zap-baseball',
         name: 'Zap Baseball',
-        meta: 'Handheld baseball · new',
+        meta: 'Handheld baseball · since Nov 29, 2026',
         text: 'The handheld electronic baseball game of the late 1970s, simulated. Time your swing as the pitch runs down a line of red lights, pick your pitch on the wired remote, and play a full game against the computer. Plays offline.',
         icon: '/apps/zap-baseball-icon.png',
         // Three phone screens on the same 2400×1500 light canvas as the others.
         shot: '/screenshots/zap-baseball-ios-tile.jpg',
         shotAlt: 'Zap Baseball on iPhone: the handheld with its diamond of red lights mid-pitch, a home run, and the final box score',
-        soon: 'iPhone & iPad — in review',
+        store: 'https://apps.apple.com/us/app/zap-baseball/id6840120801',
         site: 'https://www.zapbaseball.com',
         siteLabel: 'zapbaseball.com',
     },
@@ -1022,7 +1019,8 @@ const Home = () => {
             </Hero>
             <ScreenBody width="assistant">
                 {/* The shipped App Store apps in equal tiles (Brian, 2026-11-06;
-                    Buzz Buzz Football added 2026-11-19), AskGWINnett first: it
+                    Buzz Buzz Football added 2026-11-19, Zap Baseball 2026-11-29),
+                    AskGWINnett first: it
                     is the work a hiring reader should see first; the games
                     show range.
                     The badge is Apple's artwork, unmodified, as their marketing
@@ -1030,7 +1028,7 @@ const Home = () => {
                 <section id="apps" className="app-band" aria-labelledby="app-band-title">
                     <h2 id="app-band-title">On the App Store</h2>
                     <p className="app-band-lede">
-                        Four of his own projects. Three are free on the App Store for iPhone and iPad; Zap Baseball is in review.
+                        Four of his own projects, each free on the App Store for iPhone and iPad.
                     </p>
                     <div className="app-band-grid">
                         {APP_STORE_APPS.map((app) => (
