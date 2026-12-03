@@ -850,8 +850,10 @@ export const detectSitesInText = (text) => {
   const strongPortfolioCount = portfolioAll.filter((s) => (s._score || 0) >= 5).length;
 
   // Keep at least 2. If the assistant names several portfolio projects, show
-  // them (up to 4) instead of silently dropping the ones that matched later.
-  const portfolioCap = Math.min(Math.max(strongPortfolioCount, 2), 4);
+  // them all, in the order named. The cap was 4 until 2026-12-03: a "what has
+  // he built" answer names nine, and the four games, listed last, never got a
+  // card. Nine is three full rows of the three-across grid.
+  const portfolioCap = Math.min(Math.max(strongPortfolioCount, 2), 9);
 
   const portfolio = portfolioAll
     .sort((a, b) => {
