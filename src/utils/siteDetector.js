@@ -585,6 +585,28 @@ const SITE_CONFIG = {
       /\bzap\s*baseball\b/gi,
     ],
   },
+  crash_up_derby: {
+    key: 'crash_up_derby',
+    displayName: 'Crash-Up Derby',
+    category: 'portfolio',
+    // The arena mid-heat, a wreck going up, and the end-of-season card.
+    screenshotPaths: [
+      '/screenshots/crash-up-derby1.jpg',
+      '/screenshots/crash-up-derby2.jpg',
+      '/screenshots/crash-up-derby3.jpg',
+    ],
+    // Web only. No App Store doc until the iPad app is actually live.
+    summary:
+      "A top-down demolition derby game. Six cars in one dirt arena, three 90-second heats against three, four, then five rivals. Your engine is in the front, so you protect it and hit with your back end; finish in the top three to move on. A wrench repairs your engine, a nitro can gives one burst past top speed, and wrecks burn, then blow up. Free in the browser on a computer, tablet or phone, with keyboard, touch or a game controller; no ads, no accounts. Brian designed and built all of it: TypeScript, Three.js, his own driving and collision simulation, and Vite.",
+    screenshotPath: '/screenshots/crash-up-derby1.jpg',
+    url: 'https://www.crashupderby.com',
+    patterns: [
+      /crashupderby\.com/gi,
+      /www\.crashupderby\.com/gi,
+      /https?:\/\/.*crashupderby\.com/gi,
+      /\bcrash[\s-]*up\s*derby\b/gi,
+    ],
+  },
   stilltrue: {
     key: 'stilltrue',
     displayName: 'stilltrue',

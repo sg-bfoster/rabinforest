@@ -85,6 +85,23 @@ const APP_STORE_APPS = [
         site: 'https://www.zapbaseball.com',
         siteLabel: 'zapbaseball.com',
     },
+    {
+        // The tile's anchor: rabinforest.com/#crash-up-derby lands on it.
+        // No `store`: the game is on the web only (an iPad build exists but
+        // has not been submitted). Add the store URL once it is live and the
+        // App Store badge replaces the note (see the APP_STORE_APPS render).
+        id: 'crash-up-derby',
+        name: 'Crash-Up Derby',
+        meta: 'Demolition derby · new Dec 2026',
+        text: 'A top-down demolition derby. Six cars in a dirt arena, three heats: protect the engine in your front, back into the others, and finish in the top three. Wrenches, nitro, and wrecks that burn and blow up.',
+        icon: '/apps/crash-up-derby-icon.png',
+        // Tablet screens (the game is landscape) on the same 2400×1500 light canvas.
+        shot: '/screenshots/crash-up-derby-tile.jpg',
+        shotAlt: 'Crash-Up Derby: six dented cars in a dirt arena with a T-bone call-out, a wreck exploding, and the You win card after a heat',
+        soon: 'Free in your browser',
+        site: 'https://www.crashupderby.com',
+        siteLabel: 'crashupderby.com',
+    },
 ];
 
 const QUESTION_POOL = [
@@ -108,6 +125,7 @@ const QUESTION_POOL = [
     'Is Buzz Buzz Football on the App Store?',
     "What's Zap Baseball?",
     'Can I play Zap Baseball on my phone?',
+    "What's Crash-Up Derby?",
     "What's Tellspinners?",
     // skills and hiring
     "What's his frontend stack?",
@@ -1019,7 +1037,8 @@ const Home = () => {
             </Hero>
             <ScreenBody width="assistant">
                 {/* The shipped App Store apps in equal tiles (Brian, 2026-11-06;
-                    Buzz Buzz Football added 2026-11-19, Zap Baseball 2026-11-29),
+                    Buzz Buzz Football added 2026-11-19, Zap Baseball 2026-11-29;
+                    Crash-Up Derby 2026-12-03, web only, so no badge),
                     AskGWINnett first: it
                     is the work a hiring reader should see first; the games
                     show range.
@@ -1028,7 +1047,7 @@ const Home = () => {
                 <section id="apps" className="app-band" aria-labelledby="app-band-title">
                     <h2 id="app-band-title">On the App Store</h2>
                     <p className="app-band-lede">
-                        Four of his own projects, each free on the App Store for iPhone and iPad.
+                        Five of his own projects. Four are free on the App Store for iPhone and iPad; Crash-Up Derby is new and plays in the browser.
                     </p>
                     <div className="app-band-grid">
                         {APP_STORE_APPS.map((app) => (

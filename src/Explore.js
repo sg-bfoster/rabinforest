@@ -50,6 +50,7 @@ const GROUPS = [
       'lost_corridors',
       'buzz_buzz_football',
       'zap_baseball',
+      'crash_up_derby',
       'tellspinners',
       'experimental_cheese',
       'rabinai',
