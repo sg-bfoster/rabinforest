@@ -783,6 +783,16 @@ export const detectSitesInText = (text) => {
     return [];
   }
 
+  // Normalise typographic Unicode before matching. gpt-oss (the box model)
+  // emits non-breaking hyphens (U+2011) and en/em dashes inside names — e.g.
+  // "Crash‑Up Derby" uses U+2011, not an ASCII '-', so a /[\s-]/ class
+  // silently missed it and the card never rendered. Fold every hyphen/dash
+  // variant to '-' and non-breaking spaces to ' ' (all 1:1, so match
+  // positions are preserved). Hardens every pattern, not just one name.
+  const normText = text
+    .replace(/[‐-―−]/g, '-')
+    .replace(/[   ]/g, ' ');
+
   const detectedSites = [];
   const foundKeys = new Set(); // Prevent duplicates
 
@@ -821,8 +831,8 @@ export const detectSitesInText = (text) => {
     if (Array.isArray(site.scoreRules) && site.scoreRules.length > 0) {
       score = site.scoreRules.reduce((acc, rule) => {
         if (!rule?.pattern || typeof rule?.score !== 'number') return acc;
-        if (safeTest(rule.pattern, text)) {
-          const idx = safeSearchIndex(rule.pattern, text);
+        if (safeTest(rule.pattern, normText)) {
+          const idx = safeSearchIndex(rule.pattern, normText);
           if (idx !== -1) {
             firstMatchPos = firstMatchPos === -1 ? idx : Math.min(firstMatchPos, idx);
           }
@@ -832,10 +842,10 @@ export const detectSitesInText = (text) => {
       }, 0);
       hasMatch = score >= (typeof site.minScore === 'number' ? site.minScore : 1);
     } else {
-      hasMatch = site.patterns.some((pattern) => safeTest(pattern, text));
+      hasMatch = site.patterns.some((pattern) => safeTest(pattern, normText));
       if (hasMatch) {
         const indices = site.patterns
-          .map((p) => safeSearchIndex(p, text))
+          .map((p) => safeSearchIndex(p, normText))
           .filter((n) => n !== -1);
         firstMatchPos = indices.length > 0 ? Math.min(...indices) : -1;
       }
