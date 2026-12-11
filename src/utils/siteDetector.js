@@ -613,6 +613,25 @@ const SITE_CONFIG = {
       /\bcrash[\s-]*up\s*derby\b/gi,
     ],
   },
+  air_guitar: {
+    key: 'air_guitar',
+    displayName: 'Play Air Guitar',
+    category: 'portfolio',
+    // Chord-by-hand-shape leads; the position mode on the virtual neck follows.
+    screenshotPaths: [
+      '/screenshots/air-guitar1.jpg',
+      '/screenshots/air-guitar2.jpg',
+    ],
+    summary:
+      "An air guitar you play with your webcam — no guitar required. On-device hand tracking (MediaPipe) overlays a virtual guitar on your hands: one hand strums, the other picks the chord, either by sliding along the neck (position) or by calibrated hand shapes read by a nearest-template classifier. The sound is synthesized in the browser with a plucked-string Karplus–Strong model, and no video or hand data ever leaves the machine. Free in the browser; no ads, no accounts. Brian built it as a real project to pressure-test the BMAD spec-driven method: TypeScript, Vite, the MediaPipe Hand Landmarker, and the Web Audio API.",
+    screenshotPath: '/screenshots/air-guitar1.jpg',
+    url: 'https://playairguitar.vercel.app',
+    patterns: [
+      /playairguitar\.vercel\.app/gi,
+      /\bplay\s*air\s*guitar\b/gi,
+      /\bair\s*guitar\b/gi,
+    ],
+  },
   stilltrue: {
     key: 'stilltrue',
     displayName: 'stilltrue',
