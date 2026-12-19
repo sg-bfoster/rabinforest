@@ -740,6 +740,10 @@ const SITE_CONFIG = {
         label: 'App flow — how a prompt routes',
         url: `${API_BASE_URL}/docs/RabinAI-App-Flow.pdf`,
       },
+      {
+        label: 'Case study — from 51 seconds to 15',
+        url: `${API_BASE_URL}/docs/RabinAI-Retrieval-Case-Study.pdf`,
+      },
     ],
     patterns: [
       // Both forms are anchored so neither can match inside "rabinforest".
