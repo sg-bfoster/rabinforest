@@ -91,7 +91,7 @@ const APP_STORE_APPS = [
         id: 'crash-up-derby',
         name: 'Crash-Up Derby',
         meta: 'Demolition derby · iPad · since Dec 6, 2026',
-        text: 'A top-down demolition derby. Six cars in a dirt arena, three heats: protect the engine in your front, back into the others, and finish in the top three. Wrenches, nitro, and wrecks that burn and blow up.',
+        text: 'A demolition derby. Six cars in a dirt arena, three heats: protect the engine in your front, back into the others, and finish in the top three. Wrenches, nitro, and wrecks that burn and blow up.',
         icon: '/apps/crash-up-derby-icon.png',
         // Tablet screens (the game is landscape) on the same 2400×1500 light canvas.
         shot: '/screenshots/crash-up-derby-tile.jpg',

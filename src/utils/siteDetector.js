@@ -597,7 +597,7 @@ const SITE_CONFIG = {
     ],
     // On the App Store for iPad since 2026-12-06.
     summary:
-      "A top-down demolition derby game. Six cars in one dirt arena, three 90-second heats against three, four, then five rivals. Your engine is in the front, so you protect it and hit with your back end; finish in the top three to move on. A wrench repairs your engine, a nitro can gives one burst past top speed, and wrecks burn, then blow up. Free in the browser on a computer, tablet or phone, with keyboard, touch or a game controller; no ads, no accounts. Brian designed and built all of it: TypeScript, Three.js, his own driving and collision simulation, and Vite.",
+      "A demolition derby game. Six cars in one dirt arena, three 90-second heats against three, four, then five rivals. Your engine is in the front, so you protect it and hit with your back end; finish in the top three to move on. A wrench repairs your engine, a nitro can gives one burst past top speed, and wrecks burn, then blow up. Free in the browser on a computer, tablet or phone, with keyboard, touch or a game controller; no ads, no accounts. Brian designed and built all of it: TypeScript, Three.js, his own driving and collision simulation, and Vite.",
     screenshotPath: '/screenshots/crash-up-derby1.jpg',
     url: 'https://www.crashupderby.com',
     docs: [
