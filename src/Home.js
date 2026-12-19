@@ -166,6 +166,16 @@ const QUESTION_POOL = [
     'Would he consider a manager role?',
     'Why did he build his own AI server?',
     'Does he mentor other developers?',
+    // Added 2026-12-19. The material the assistant gained with retrieval:
+    // the white paper, the three-model switch, the Experimental Cheese
+    // project list, the Callmata papers, the box's hardware and the answer
+    // audit. Each was asked of the live assistant before it went in.
+    "How did he cut the assistant's cold start from 51 seconds to 15?",
+    'Which AI models can this site switch between?',
+    'Which of his projects failed?',
+    'How does a Callmata call ring a phone?',
+    'What hardware does his AI box run on?',
+    'How does the assistant check its own answers?',
 ];
 
 const pickQuestions = (pool, n) => {
