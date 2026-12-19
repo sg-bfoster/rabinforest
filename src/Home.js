@@ -4,7 +4,7 @@ import { scrollBelowChrome, scrollToPageTopThen } from './utils/scroll';
 import { openModal } from './features/modalSlice';
 import { useDispatch } from 'react-redux';
 import { addLink } from './features/assistantSlice';
-import { API_ENDPOINTS } from './config/api';
+import API_BASE_URL, { API_ENDPOINTS } from './config/api';
 import { visitorMeta } from './config/api';
 import { FEATURES } from './config/features';
 import { detectSitesInText, screenshotModalFor } from './utils/siteDetector';
@@ -257,7 +257,7 @@ const Home = () => {
             // 21.5s, real content. Fall back to treating it as plain text.
             try {
                 const parsed = JSON.parse(data.response);
-                return { text: parsed.text ?? '', links: parsed.links ?? [], engine, model };
+                return { text: parsed.text ?? '', links: parsed.links ?? [], engine, model, sources: data.sources || [] };
             } catch {
                 const raw = typeof data.response === 'string' ? data.response.trim() : '';
                 if (!raw) throw new Error('Assistant returned an unusable response');
@@ -270,6 +270,7 @@ const Home = () => {
         let buf = '';
         let text = '';
         let links = [];
+        let sources = [];
         let engine = 'rabinai';
         let model = null;
         while (true) {
@@ -294,6 +295,7 @@ const Home = () => {
                 }
                 if (evt.done) {
                     links = evt.links || [];
+                    sources = Array.isArray(evt.sources) ? evt.sources : [];
                     if (evt.engine) engine = evt.engine;
                     if (evt.model) model = evt.model;
                     // The server sends the authoritative text on done; trust it
@@ -314,7 +316,7 @@ const Home = () => {
                 }
             }
         }
-        return { text, links, engine, model };
+        return { text, links, engine, model, sources };
     };
 
     const handleThumbnailClick = (site) => {
@@ -359,6 +361,9 @@ const Home = () => {
                 parts: [{ text: response.text }],
                 engine: response.engine,
                 model: response.model,
+                // What the box was handed for this question (its own notes, a
+                // paper, a write-up). UI-only: apiHistory strips it.
+                sources: response.sources || [],
             };
 
             if (response.links && response.links.length > 0) {
@@ -905,6 +910,44 @@ const Home = () => {
                                                             </span>
                                                         </button>
                                                     ))}
+                                                </div>
+                                            )}
+                                            {!isStreaming && msg.engine === 'rabinai' && msg.sources?.length > 0 && (
+                                                // "Read", not "sources": this is what retrieval handed
+                                                // the model for the question, not a claim about which
+                                                // sentence came from where.
+                                                <div className="msg-sources">
+                                                    <span className="msg-sources-label">Read for this answer</span>
+                                                    {msg.sources.map((s) => {
+                                                        const detail = s.sections?.length ? s.sections.join(' · ') : '';
+                                                        const body = (
+                                                            <>
+                                                                {s.title}
+                                                                {detail && <span className="msg-source-detail">{detail}</span>}
+                                                            </>
+                                                        );
+                                                        // A paper's address is a path on the API server.
+                                                        const href = s.url ? (s.url.startsWith('/') ? `${API_BASE_URL}${s.url}` : s.url) : null;
+                                                        return href ? (
+                                                            <a
+                                                                key={s.title}
+                                                                className="msg-source"
+                                                                href={href}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                            >
+                                                                {body}
+                                                            </a>
+                                                        ) : (
+                                                            <span
+                                                                key={s.title}
+                                                                className="msg-source msg-source--plain"
+                                                                title="Facts about Brian that he wrote for this assistant"
+                                                            >
+                                                                {body}
+                                                            </span>
+                                                        );
+                                                    })}
                                                 </div>
                                             )}
                                             {(withFace || (!isStreaming && (engineLabel || canSpeak))) && (
