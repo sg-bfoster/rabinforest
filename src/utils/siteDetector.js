@@ -495,6 +495,9 @@ const SITE_CONFIG = {
     key: 'lost_corridors',
     displayName: 'Lost Corridors',
     category: 'portfolio',
+    // Shown as a badge on the home tile and the Explore card. Typed by hand;
+    // this is the one place to raise it.
+    downloadsLabel: 'Over 1.55K Downloads',
     screenshotPaths: [
       '/screenshots/lost-corridors-ios-03-exit.jpg',
       '/screenshots/lost-corridors-ios-02-play.jpg',
@@ -941,6 +944,7 @@ export const toDisplaySite = (site) => {
     screenshotPath: site.screenshotPath || screenshotPaths[0] || null,
     screenshotPaths,
     summary: site.summary || '',
+    downloadsLabel: site.downloadsLabel || null,
     url: site.url || null,
     urlLabel: site.urlLabel || null,
     docs: Array.isArray(site.docs) ? site.docs : [],

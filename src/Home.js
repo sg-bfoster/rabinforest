@@ -7,7 +7,7 @@ import { addLink } from './features/assistantSlice';
 import API_BASE_URL, { API_ENDPOINTS } from './config/api';
 import { visitorMeta } from './config/api';
 import { FEATURES } from './config/features';
-import { detectSitesInText, screenshotModalFor } from './utils/siteDetector';
+import { detectSitesInText, getSiteConfig, screenshotModalFor } from './utils/siteDetector';
 import { LinkedText } from './utils/linkedText';
 import { Hero, ScreenBody } from './components/Hero';
 import { NavLink } from 'react-router-dom';
@@ -47,6 +47,7 @@ const APP_STORE_APPS = [
         // The tile's anchor: rabinforest.com/#lost-corridors lands on it.
         id: 'lost-corridors',
         name: 'Lost Corridors',
+        downloads: getSiteConfig('lost_corridors')?.downloadsLabel,
         meta: 'Escape game · since Nov 5, 2026',
         text: 'A Backrooms escape game in real-time WebGL with physics. Find the taped exit in a fresh maze before the Bacteria finds you. Plays offline.',
         icon: '/apps/lost-corridors-icon.png',
@@ -1108,6 +1109,7 @@ const Home = () => {
                                     <div>
                                         <h3 className="app-tile-name">{app.name}</h3>
                                         <div className="app-tile-meta">{app.meta}</div>
+                                        {app.downloads ? <span className="downloads-badge">{app.downloads}</span> : null}
                                     </div>
                                 </div>
                                 <p className="app-tile-text">{app.text}</p>

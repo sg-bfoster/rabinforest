@@ -112,6 +112,7 @@ const LinkCard = ({ site, compact }) => {
       )}
       <div className="links-card-body">
         <h3 className="links-card-name">{site.displayName}</h3>
+        {site.downloadsLabel ? <span className="downloads-badge">{site.downloadsLabel}</span> : null}
         {!compact && site.summary ? (
           <p className="links-card-summary">{site.summary}</p>
         ) : null}
