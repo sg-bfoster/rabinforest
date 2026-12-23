@@ -495,7 +495,7 @@ const SITE_CONFIG = {
     key: 'lost_corridors',
     displayName: 'Lost Corridors',
     category: 'portfolio',
-    // Shown as a badge on the home tile and the Explore card. Typed by hand;
+    // Shown as a corner band on the home tile and the Explore card. Typed by hand;
     // this is the one place to raise it.
     downloadsLabel: 'Over 1.55K Downloads',
     screenshotPaths: [

@@ -1103,13 +1103,13 @@ const Home = () => {
                     </p>
                     <div className="app-band-grid">
                         {APP_STORE_APPS.map((app) => (
-                            <article key={app.name} id={app.id} className={`app-tile${app.lead ? ' app-tile--lead' : ''}`}>
+                            <article key={app.name} id={app.id} className={`app-tile${app.lead ? ' app-tile--lead' : ''}${app.downloads ? ' app-tile--banded' : ''}`}>
+                                {app.downloads ? <div className="corner-band"><span>{app.downloads}</span></div> : null}
                                 <div className="app-tile-head">
                                     <img className="app-tile-icon" src={app.icon} alt="" width="56" height="56" />
                                     <div>
                                         <h3 className="app-tile-name">{app.name}</h3>
                                         <div className="app-tile-meta">{app.meta}</div>
-                                        {app.downloads ? <span className="downloads-badge">{app.downloads}</span> : null}
                                     </div>
                                 </div>
                                 <p className="app-tile-text">{app.text}</p>
