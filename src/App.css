@@ -860,23 +860,23 @@ a.msg-source:focus-visible { border-color: var(--cool); text-decoration: underli
 .app-tile-icon { flex: none; width: 56px; height: 56px; border-radius: 13px; border: 1px solid var(--hairline); }
 .app-tile-name { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
 .app-tile-meta { margin-top: 2px; font-size: 13px; color: var(--muted-2); }
-/* Download count: a diagonal band across the card's top-left corner (home tile
+/* Download count: a diagonal band across the card's top-right corner (home tile
    and Explore card). The box clips the band; clicks pass through to the card. */
 .app-tile, .links-card { position: relative; }
 .corner-band {
-  position: absolute; top: -1px; left: -1px; z-index: 1;
+  position: absolute; top: -1px; right: -1px; z-index: 1;
   width: 104px; height: 104px; overflow: hidden;
-  border-top-left-radius: 14px; pointer-events: none;
+  border-top-right-radius: 14px; pointer-events: none;
 }
 .corner-band span {
-  position: absolute; top: 34px; left: 34px; width: 170px; padding: 4px 52px;
-  box-sizing: border-box; transform: translate(-50%, -50%) rotate(-45deg);
+  position: absolute; top: 28px; right: 28px; width: 170px; padding: 3px 52px;
+  box-sizing: border-box; transform: translate(50%, -50%) rotate(45deg);
   background: var(--verdict-supported); color: #fff;
-  font-size: 10.5px; font-weight: 700; line-height: 1.2; text-align: center;
+  font-size: 10px; font-weight: 700; line-height: 1.2; text-align: center;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 }
-/* The icon sits in that corner; move the head clear of the band. */
-.app-tile--banded .app-tile-head { padding: 22px 0 0 22px; }
+/* Wrap the meta line before it runs under the band; nothing moves down. */
+.app-tile--banded .app-tile-meta { padding-right: 20px; }
 .app-tile-text { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
 .app-tile-shot {
   display: block;
