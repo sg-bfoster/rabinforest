@@ -635,6 +635,26 @@ const SITE_CONFIG = {
       /\bair\s*guitar\b/gi,
     ],
   },
+  liminal_tours: {
+    key: 'liminal_tours',
+    displayName: 'Liminal Tours',
+    category: 'portfolio',
+    screenshotPaths: [
+      '/screenshots/liminal-tours1.jpg',
+      '/screenshots/liminal-tours2.jpg',
+      '/screenshots/liminal-tours3.jpg',
+      '/screenshots/liminal-tours4.jpg',
+      '/screenshots/liminal-tours5.jpg',
+    ],
+    summary:
+      "A place to walk around in: a suburb that is all indoors. The streets are carpeted, the houses stand under a ceiling, and somebody has left the lamps on. Nothing chases you and there is nothing to win. Wander it yourself with a keyboard and mouse or two thumbs on a phone, or take one of six guided tours that between them pass through every part of the map. The whole world is built in code with TypeScript and three.js, with real lamps and shadows near you and precomputed lamplight beyond. Free in the browser; no ads, no accounts.",
+    screenshotPath: '/screenshots/liminal-tours1.jpg',
+    url: 'https://www.liminaltours.com',
+    patterns: [
+      /liminal-?tours\.com/gi,
+      /\bliminal\s*tours?\b/gi,
+    ],
+  },
   stilltrue: {
     key: 'stilltrue',
     displayName: 'stilltrue',

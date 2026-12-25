@@ -52,6 +52,7 @@ const GROUPS = [
       'zap_baseball',
       'crash_up_derby',
       'air_guitar',
+      'liminal_tours',
       'tellspinners',
       'experimental_cheese',
       'rabinai',
